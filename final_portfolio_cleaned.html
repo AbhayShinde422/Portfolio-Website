@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhay Ankush Shinde | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --text-color: #333333;
+      --accent-color: #4CAF50;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-color);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
+      background-size: 400% 400%;
+      z-index: -4;
+      animation: gradientFlow 10s ease infinite;
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .stars, .waves, .particles, #mouseParticles {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: -3;
+      pointer-events: none;
+    }
+
+    .stars {
+      background: transparent url('https://cdn.pixabay.com/photo/2018/04/26/09/55/star-3342315_960_720.png') repeat;
+      animation: starsMove 60s linear infinite;
+      opacity: 0.3;
+    }
+
+    .waves {
+      bottom: 0;
+      background: url('https://svgshare.com/i/u6G.svg') repeat-x;
+      background-size: contain;
+      animation: waveMove 10s linear infinite;
+      height: 120px;
+      opacity: 0.2;
+    }
+
+    .particles {
+      background: url('https://cdn.pixabay.com/photo/2016/11/29/07/12/abstract-1867780_1280.png') repeat;
+      background-size: cover;
+      animation: particlesFloat 20s linear infinite;
+      opacity: 0.15;
+    }
+
+    @keyframes starsMove {
+      from { background-position: 0 0; }
+      to { background-position: 10000px 10000px; }
+    }
+
+    @keyframes waveMove {
+      0% { background-position-x: 0; }
+      100% { background-position-x: 1000px; }
+    }
+
+    @keyframes particlesFloat {
+      0% { background-position: 0 0; }
+      100% { background-position: 5000px 5000px; }
+    }
+
+    header, .section, footer {
+      animation: rgbColorFlow 10s infinite linear;
+    }
+
+    @keyframes rgbColorFlow {
+      0% { background-color: #ffe6f0; }
+      25% { background-color: #e6f7ff; }
+      50% { background-color: #e6ffe6; }
+      75% { background-color: #fff5e6; }
+      100% { background-color: #f0e6ff; }
+    }
+
+    header {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: white;
+      animation: slideFade 2s ease-in-out;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    @keyframes slideFade {
+      0% {
+        transform: translateY(-50px);
+        opacity: 0;
+      }
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      letter-spacing: 1px;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      0% { text-shadow: 0 0 10px #fff; }
+      100% { text-shadow: 0 0 20px #fff, 0 0 30px #fff; }
+    }
+
+    .running-text {
+      width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 0.5rem 0;
+      font-weight: bold;
+      background: #eaeaea;
+      color: #222;
+    }
+
+    .running-text span {
+      display: inline-block;
+      padding-left: 100%;
+      animation: runText 15s linear infinite;
+    }
+
+    @keyframes runText {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      padding: 1rem;
+      background-color: #ddd;
+      color: #000;
+    }
+
+    .theme-toggle {
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .section {
+      padding: 2rem;
+      position: relative;
+      animation: sectionEntrance 1s ease-in-out forwards;
+    }
+
+    .section:not(:last-of-type)::after {
+      content: "";
+      display: block;
+      height: 80px;
+      background: linear-gradient(to right, rgba(255,255,255,0.5), rgba(0,0,0,0.1), rgba(255,255,255,0.5));
+      animation: shimmer 2s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -1000px 0; }
+      100% { background-position: 1000px 0; }
+    }
+
+    @keyframes sectionEntrance {
+      0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .project {
+      background: rgba(255, 255, 255, 0.6);
+      margin: 1rem 0;
+      padding: 1rem;
+      border-radius: 10px;
+      animation: projectPop 0.6s ease-in-out;
+    }
+
+    @keyframes projectPop {
+      0% {
+        transform: scale(0.9);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .contact a {
+      color: var(--accent-color);
+      text-decoration: none;
+      display: block;
+      margin: 0.5rem 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="waves"></div>
+  <div class="particles"></div>
+  <canvas id="mouseParticles"></canvas>
+  <header>
+    <h1>Abhay Ankush Shinde</h1>
+    <p>Web Developer | IT Engineer</p>
+    <div class="running-text"><span>Welcome to my interactive portfolio | Developed with HTML, CSS, JS ✨ | Let's build something amazing together!</span></div>
+  </header>
+
+  <nav>
+    <div>Portfolio</div>
+    <div class="theme-toggle" onclick="toggleTheme()">Toggle Theme</div>
+  </nav>
+
+  <section class="section about">
+    <h2>About Me</h2>
+    <p>My name is Abhay Ankush Shinde. I am an IT Engineer, a full stack web developer and software engineer currently pursuing a Masters in Computer Application.</p>
+  </section>
+
+  <section class="section skills">
+    <h2>Skills</h2>
+    <ul>
+      <li>Languages: HTML, Java, CSS, C++, Python</li>
+      <li>Web Development: HTML, CSS, Python</li>
+      <li>Database: MySQL</li>
+      <li>Operating System: Windows, Linux (Basics)</li>
+      <li>Software: XAMPP, Visual Studio</li>
+    </ul>
+  </section>
+
+  <section class="section projects">
+    <h2>Projects</h2>
+    <div class="project">
+      <h3>Advanced Calculator</h3>
+      <p>
+        • Built an Advanced Calculator Web App using HTML, CSS, and JavaScript.<br>
+        • Implemented CRUD operations (Addition, Subtraction, Multiplication, Division) with Delete and AC.<br>
+        • Deployed on GitHub for real-time access.<br>
+        <strong>GitHub:</strong> <a href="https://github.com/AbhayShinde422/Advanced-Calculator.git" target="_blank">Advanced Calculator</a>
+      </p>
+    </div>
+
+
+    <div class="project">
+      <h3>Landing Page for Secure Internet</h3>
+      <p>
+        • Built a Landing Page using HTML and CSS.<br>
+        • Created a Landing Page which shows all the services and benefits of internet.<br>
+        • Published project on GitHub.<br>
+        <strong>GitHub:</strong> <a href="https://github.com/AbhayShinde422/Landing-Page.git" target="_blank">Landing Page</a>
+      </p>
+    </div>
+
+</section>
+
+  <section class="section contact">
+    <h2>Contact</h2>
+    <p>Email: <a href="mailto:abhayshinde1892@gmail.com">abhayshinde1892@gmail.com</a></p>
+    <p>LinkedIn: <a href="https://linkedin.com/in/abhay-shinde-2b9899331" target="_blank">linkedin.com/in/abhay-shinde</a></p>
+    <p>GitHub: <a href="https://github.com/AbhayShinde422" target="_blank">github.com/AbhayShinde422</a></p>
+  </section>
+
+  <footer>
+    &copy; 2025 Abhay Ankush Shinde. All rights reserved.
+  </footer>
+
+  <script>
+    function toggleTheme() {
+      const currentTheme = document.documentElement.getAttribute("data-theme");
+      document.documentElement.setAttribute(
+        "data-theme",
+        currentTheme === "dark" ? "light" : "dark"
+      );
+    }
+
+    const canvas = document.getElementById('mouseParticles');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function drawParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, i) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life--;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3, 0, 2 * Math.PI);
+        ctx.fillStyle = 'rgba(255,255,255,' + p.life / 100 + ')';
+        ctx.fill();
+        if (p.life <= 0) particles.splice(i, 1);
+      });
+      requestAnimationFrame(drawParticles);
+    }
+
+    function spawnParticles(x, y, count) {
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: x,
+          y: y,
+          vx: (Math.random() - 0.5) * 5,
+          vy: (Math.random() - 0.5) * 5,
+          life: 100
+        });
+      }
+    }
+
+    window.addEventListener('mousemove', e => spawnParticles(e.clientX, e.clientY, 8));
+    window.addEventListener('click', e => spawnParticles(e.clientX, e.clientY, 20));
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    drawParticles();
+  </script>
+</body>
+</html>
